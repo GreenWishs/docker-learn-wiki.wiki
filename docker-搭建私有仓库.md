@@ -8,12 +8,11 @@
 `docker run --name my_registry -d -p 5000:5000 --restart=always -v /home/yy/d/myregistry:/var/lib/registry registry
 `
 ### 修改配置文件开启http支持，默认是开启https
-服务端：
-----------------------------------------
+#### 服务端：
+ 
 查找docker.service位置
-`
-find / -name docker.service
-`
+
+`find / -name docker.service`
 查找结果
 `
 /sys/fs/cgroup/cpu,cpuacct/system.slice/docker.service
