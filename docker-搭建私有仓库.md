@@ -49,3 +49,4 @@ vi /etc/docker/daemon.json
     "insecure-registries": ["（docker 仓库所在服务器ip，即服务端ip，没有括号）:5000"]
 }
 `
+
