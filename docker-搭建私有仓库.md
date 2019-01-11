@@ -11,29 +11,41 @@
 服务端：
 ----------------------------------------
 查找docker.service位置
-`find / -name docker.service`
+`
+find / -name docker.service
+`
 查找结果
-`/sys/fs/cgroup/cpu,cpuacct/system.slice/docker.service
+`
+/sys/fs/cgroup/cpu,cpuacct/system.slice/docker.service
 /sys/fs/cgroup/memory/system.slice/docker.service
 /sys/fs/cgroup/devices/system.slice/docker.service
 /sys/fs/cgroup/pids/system.slice/docker.service
 /sys/fs/cgroup/blkio/system.slice/docker.service
 /sys/fs/cgroup/systemd/system.slice/docker.service
 /etc/systemd/system/multi-user.target.wants/docker.service
-/usr/lib/systemd/system/docker.service`
+/usr/lib/systemd/system/docker.service
+`
 
 打开配置文件
-`vi /etc/systemd/system/multi-user.target.wants/docker.service`
+`
+vi /etc/systemd/system/multi-user.target.wants/docker.service
+`
 
 修改该配置文件，在[service]的末尾加上如下配置
-`other_args="--exec-driver=lxc --selinux-enabled --insecure-registry [本机ip地址，没有方框]:5000"
+`
+other_args="--exec-driver=lxc --selinux-enabled --insecure-registry [本机ip地址，没有方框]:5000"
 DOCKER_CERT_PATH=/etc/docker
-# 说明　--insecure-registry 100.90.61.14:5000，表示开启5000端口的非安全模式，也就是http模式`
+# 说明　--insecure-registry 100.90.61.14:5000，表示开启5000端口的非安全模式，也就是http模式
+`
 ----------------------------------------
 服务端和客户端均需要的操作：
 打开配置文件
-`vi /etc/docker/daemon.json`
+`
+vi /etc/docker/daemon.json
+`
 在文档顶端添加下面内容
-`{
+`
+{
     "insecure-registries": ["（docker 仓库所在服务器ip，即服务端ip，没有括号）:5000"]
-}`
+}
+`
