@@ -18,7 +18,7 @@ registry
  有密码的启动方式
 ```
 # 生成用户名密码文件（用户名 username，密码 password，需要自行替换）
-docker run --entrypoint htpasswd registry -Bbn username password  >> /opt/registry-var/auth/htpasswd 
+docker run --entrypoint htpasswd registry -Bbn username password  >> /opt/docker/registry/config/htpasswd 
 
 # 创建容器
 docker run -d -p 5000:5000 --restart=always --name=my_registry\
