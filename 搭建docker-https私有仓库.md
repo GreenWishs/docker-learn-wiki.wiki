@@ -30,6 +30,17 @@ mkdir -p /etc/docker/certs.d/192.168.238.104:5000
 cp /opt/docker/registry/config/domain.crt  /etc/docker/certs.d/192.168.238.104\:5000/ca.crt
 cat /opt/docker/registry/config/domain.crt >> /etc/pki/tls/certs/ca-bundle.crt 
 ```
+
+##### 创建私有仓库
+```
+docker run -d --name my-docker-registry  --restart=always \ 
+-v /opt/docker/registry/data:/var/lib/registry \  
+-v /opt/docker/registry/certs:/certs \ 
+-e REGISTRY_HTTP_TLS_CERTIFICATE=/opt/docker/registry/config/domain.crt \
+-e REGISTRY_HTTP_TLS_KEY=ll /opt/docker/registry/config/domain.key \  
+registry
+```
+
 ##### 其他机器访问
 ```
 # 将证书分发到其他机器即可
