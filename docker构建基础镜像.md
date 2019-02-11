@@ -49,8 +49,10 @@ rm -f /root/test/base-img/*.tar.gz
 
 #### 编写Dockerfile
 ```
-# 指定操作的镜像
+# 指定操作的镜像（这里使用的是私有库中的centos镜像）
 FROM 192.168.238.104:5000/centos
+# 也可以使用公有仓库的镜像
+# FROM centos
 
 # 维护者信息
 MAINTAINER caosong
