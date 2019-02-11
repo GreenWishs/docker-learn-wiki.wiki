@@ -71,3 +71,8 @@ ENV MAVEN_HOME /opt/tools/maven/maven_3.6.0
 ENV PATH $PATH:$JAVA_HOME/bin:$MAVEN_HOME/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/root/bin
 ##############此行结束#############
 ```
+#### 构建镜像
+```
+cd /root/test/base-img 
+docker build -t base-env:1.0 .
+```
