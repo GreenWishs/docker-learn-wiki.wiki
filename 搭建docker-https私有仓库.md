@@ -37,7 +37,7 @@ docker run -d --name my-docker-registry  --restart=always \ 
 -v /opt/docker/registry/data:/var/lib/registry \  
 -v /opt/docker/registry/certs:/certs \ 
 -e REGISTRY_HTTP_TLS_CERTIFICATE=/opt/docker/registry/config/domain.crt \
--e REGISTRY_HTTP_TLS_KEY=ll /opt/docker/registry/config/domain.key \  
+-e REGISTRY_HTTP_TLS_KEY= /opt/docker/registry/config/domain.key \  
 registry
 ```
 
